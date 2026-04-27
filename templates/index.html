@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Summarization</title>
+    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+</head>
+<body class="bg-gray-100">
+    <header style="background-color: #004A56;" class="fixed top-0 w-full flex flex-col justify-center items-center h-20 shadow-lg z-50">
+        <img src="{{ url_for('static', filename='images/SynopserLogo.png') }}" alt="Logo" class="w-12">
+        <div class="text-white font-bold">Data Summarization</div>
+    </header>
+
+    <main class="flex flex-wrap pt-24 p-6">
+        <div class="w-full md:w-1/2 p-2">
+            <form action="{{url_for('Summarize')}}" method="post" class="bg-white p-6 rounded-lg shadow">
+                <textarea class="w-full h-80 p-4 border border-gray-300 rounded focus:ring-2 focus:ring-green-500 outline-none" 
+                          name="data" placeholder="Enter text..." required></textarea>
+                <div class="my-4 text-center">
+                    <label class="block font-bold mb-2">Summary Length</label>
+                    <input type="range" class="w-full" min="20" max="1000" name="maxL" value="150">
+                </div>
+                <button type="submit" class="w-full bg-green-600 text-white font-bold py-3 rounded hover:bg-green-700">Summarize</button>
+            </form>
+        </div>
+
+        <div class="w-full md:w-1/2 p-2">
+            <div class="bg-white p-6 rounded-lg shadow h-full">
+                <textarea id="res" readonly style="background-color: #f0fff4;"
+                          class="w-full h-80 p-4 border border-green-200 rounded outline-none">{{result}}</textarea>
+                <button onclick="copyText()" class="mt-4 w-full bg-blue-500 text-white font-bold py-3 rounded hover:bg-blue-600">Copy Result</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function copyText() {
+            var t = document.getElementById("res");
+            t.select();
+            navigator.clipboard.writeText(t.value);
+            alert("Copied!");
+        }
+    </script>
+</body>
+</html>
